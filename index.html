@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>多方招投标监测 · AI/知识服务优先</title>
+  <meta name="description" content="监测多方平台招投标信息，按日期倒序，支持搜索与政府采购品目分类，优先展示AI/知识服务相关招标。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="header glass">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">◇</span>
+        <span>招投标监测</span>
+      </a>
+      <p class="tagline">多方平台 · 按日期倒序 · 品目分类 · AI/知识服务优先</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="toolbar glass">
+      <div class="search-wrap">
+        <label for="search-input" class="sr-only">搜索招标信息</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search-input" class="search-input" placeholder="搜索标题、采购人、关键词…" autocomplete="off" />
+        <button type="button" id="search-clear" class="search-clear" title="清空">×</button>
+      </div>
+      <div class="filters">
+        <div class="filter-group">
+          <label for="category-select">品目分类</label>
+          <select id="category-select" class="select" aria-label="按政府采购品目分类筛选">
+            <option value="">全部</option>
+            <optgroup label="优先：AI / 知识服务">
+              <option value="ai">AI / 知识服务</option>
+            </optgroup>
+            <optgroup label="服务类（C）">
+              <option value="C16">C16 信息技术服务</option>
+              <option value="C23">C23 商务服务</option>
+              <option value="C02">C02 教育服务</option>
+              <option value="C03">C03 医疗卫生服务</option>
+              <option value="C99">C99 其他服务</option>
+            </optgroup>
+            <optgroup label="货物类（A）">
+              <option value="A02">A02 设备</option>
+              <option value="A08">A08 无形资产</option>
+            </optgroup>
+            <optgroup label="工程类（B）">
+              <option value="B01">B01 房屋施工</option>
+              <option value="B99">B99 其他建筑工程</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="platform-select">来源平台</label>
+          <select id="platform-select" class="select" aria-label="按来源平台筛选">
+            <option value="">全部平台</option>
+            <option value="ccgp">中国政府采购网</option>
+            <option value="local">各省公共资源交易中心</option>
+            <option value="enterprise">企业招标平台</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" id="sort-date" class="btn btn-ghost active" title="按发布日期倒序（默认）">
+            <span class="btn-icon">↓</span> 日期倒序
+          </button>
+          <button type="button" id="reset-filters" class="btn btn-ghost">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats glass">
+      <span id="stat-total" class="stat">共 <strong>0</strong> 条</span>
+      <span id="stat-ai" class="stat stat-ai">AI/知识服务 <strong>0</strong> 条</span>
+    </section>
+
+    <section class="list-section">
+      <ul id="bidding-list" class="bidding-list" role="list">
+        <!-- 由 JS 渲染 -->
+      </ul>
+      <div id="empty-state" class="empty-state glass hidden">
+        <p>暂无匹配的招标信息，请调整搜索或筛选条件。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>数据来源于公开招投标平台，仅供参考。品目分类依据《政府采购品目分类目录》（财库〔2022〕31号）。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
